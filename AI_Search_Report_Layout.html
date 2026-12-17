@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Search Performance - Looker Studio layout</title>
+<meta name="claude:search" content="A wireframe of a Looker Studio report for AI search performance, with seven tabbed pages: overview, AI referrals, Google AI clicks, Bing AI citations, AI bot activity, prompt visibility and GEO tests. Viewers switch pages and change the metric selector to see how charts would respond. Green and dark grey dashboard mock-up with placeholder figures.">
+<style>
+:root{--green:#75b42d;--green-dark:#4e8a17;--green-light:#e8f3da;--dark:#313131;--grey:#f4f4f4;--line:#dcdcdc;--muted:#6b6b6b;--amber:#ffbc2b}
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,Helvetica,sans-serif;color:var(--dark);background:#e9e9e9;font-size:13px}
+.canvas{width:1200px;margin:24px auto;background:#fff;border:1px solid var(--line)}
+header{background:var(--dark);color:#fff;display:flex;align-items:center;justify-content:space-between;padding:14px 24px}
+header h1{font-size:18px;margin:0;font-weight:bold}
+header .logo{display:flex;align-items:center;gap:10px}
+header .dot{width:28px;height:28px;border-radius:50%;background:var(--green)}
+header .meta{font-size:12px;color:#cfcfcf}
+nav{display:flex;border-bottom:3px solid var(--green);background:var(--grey)}
+nav button{border:0;background:none;padding:12px 18px;font:inherit;font-weight:bold;color:var(--muted);cursor:pointer}
+nav button.active{background:var(--green);color:#fff}
+.controls{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;padding:14px 24px;border-bottom:1px solid var(--line)}
+.ctrl{border:1px solid var(--line);border-radius:4px;padding:8px 10px;background:#fff;display:flex;justify-content:space-between}
+.ctrl span{color:var(--muted)}
+.ctrl.key{border:2px solid var(--green)}
+.ctrl select{border:0;font:inherit;font-weight:bold;color:var(--dark);background:none}
+.page{display:none;padding:18px 24px 28px}
+.page.active{display:block}
+.sec{font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin:16px 0 8px;font-weight:bold}
+.grid{display:grid;gap:12px}
+.g2{grid-template-columns:repeat(2,1fr)}.g3{grid-template-columns:repeat(3,1fr)}.g4{grid-template-columns:repeat(4,1fr)}.g5{grid-template-columns:repeat(5,1fr)}.g6{grid-template-columns:repeat(6,1fr)}.g21{grid-template-columns:2fr 1fr}.g12{grid-template-columns:1fr 2fr}
+.card{border:1px solid var(--line);border-radius:6px;padding:12px;background:#fff;position:relative}
+.card h3{margin:0 0 4px;font-size:13px}
+.card .src{position:absolute;top:10px;right:10px;font-size:10px;background:var(--grey);border-radius:3px;padding:2px 6px;color:var(--muted)}
+.card .note{color:var(--muted);font-size:11px}
+.kpi{background:var(--grey);border:0}
+.kpi .v{font-size:24px;font-weight:bold;margin:6px 0 2px}
+.kpi .d{font-size:11px;color:var(--green-dark);font-weight:bold}
+.kpi.primary{border-top:4px solid var(--green)}
+.kpi.secondary{border-top:4px dashed #b3b3b3;background:#fafafa}
+.chart{height:200px;display:flex;align-items:flex-end;gap:6px;padding:10px 0 0;border-bottom:1px solid var(--line)}
+.chart.tall{height:240px}
+.bar{flex:1;background:var(--green);border-radius:3px 3px 0 0}
+.bar.alt{background:#bcd9a0}
+.line{height:200px;width:100%}
+.table{width:100%;border-collapse:collapse;margin-top:6px;font-size:12px}
+.table th{background:var(--green);color:#fff;text-align:left;padding:6px}
+.table td{padding:6px;border-bottom:1px solid var(--line)}
+.heat1{background:#e8f3da}.heat2{background:#c9e3a9}.heat3{background:#a5cf72}
+.hbar{display:flex;align-items:center;gap:8px;margin:6px 0}
+.hbar .l{width:110px;font-size:12px}
+.hbar .t{flex:1;background:var(--grey);height:14px;border-radius:3px}
+.hbar .f{height:14px;background:var(--green);border-radius:3px}
+.funnel div{background:var(--green);color:#fff;margin:4px auto;padding:8px;text-align:center;border-radius:3px;font-weight:bold}
+.pill{display:inline-block;border-radius:10px;padding:2px 8px;font-size:11px;font-weight:bold}
+.p-run{background:var(--amber)}.p-win{background:var(--green);color:#fff}.p-flat{background:#ddd}
+.banner{background:var(--green-light);border-left:4px solid var(--green);padding:8px 12px;font-size:12px;margin-bottom:6px}
+.legend{display:flex;gap:16px;font-size:11px;color:var(--muted);margin-top:6px}
+.legend i{display:inline-block;width:12px;height:3px;vertical-align:middle;margin-right:4px}
+footer{padding:12px 24px;font-size:11px;color:var(--muted);border-top:1px solid var(--line);display:flex;justify-content:space-between}
+</style>
+</head>
+<body>
+<div class="canvas">
+<header>
+  <div class="logo"><div class="dot"></div><h1>AI Search Performance</h1></div>
+  <div class="meta">Screaming Frog · screamingfrog.co.uk</div>
+</header>
+
+<nav id="nav">
+  <button class="active" data-p="p1">1. Overview</button>
+  <button data-p="p2">2. AI referrals</button>
+  <button data-p="p3">3. Google AI clicks</button>
+  <button data-p="pb">4. Bing AI citations</button>
+  <button data-p="p4">5. AI bot activity</button>
+  <button data-p="p5">6. Prompt visibility</button>
+  <button data-p="p6">7. GEO tests</button>
+</nav>
+
+<div class="controls">
+  <div class="ctrl"><span>Date range</span><b>Last 90 days</b></div>
+  <div class="ctrl"><span>Compare</span><b>Previous period</b></div>
+  <div class="ctrl"><span>AI platform</span><b>All</b></div>
+  <div class="ctrl"><span>Category</span><b>All</b></div>
+  <div class="ctrl key"><span>Metric</span>
+    <select id="metric">
+      <option>Sessions</option><option>Contact us</option><option>File downloads</option><option>Purchases</option><option>Bot hits</option><option>AI clicks</option><option>AI citations</option>
+    </select>
+  </div>
+</div>
+
+<!-- Page 1 -->
+<section class="page active" id="p1">
+  <div class="sec">Primary metrics</div>
+  <div class="grid g6">
+    <div class="card kpi primary"><span class="src">GA4</span><h3>AI sessions</h3><div class="v">0,000</div><div class="d">▲ 0.0% vs prev.</div></div>
+    <div class="card kpi primary"><span class="src">GA4</span><h3>AI contact us</h3><div class="v">000</div><div class="d">▲ 0.0% vs prev.</div></div>
+    <div class="card kpi primary"><span class="src">GA4</span><h3>AI file downloads</h3><div class="v">000</div><div class="d">▲ 0.0% vs prev.</div></div>
+    <div class="card kpi primary"><span class="src">GA4</span><h3>AI purchases</h3><div class="v">000</div><div class="d">▲ 0.0% vs prev.</div></div>
+    <div class="card kpi primary"><span class="src">Logs</span><h3>AI user-bot hits</h3><div class="v">0,000</div><div class="d">▲ 0.0% vs prev.</div></div>
+    <div class="card kpi primary"><span class="src">GSC</span><h3>AI clicks</h3><div class="v">0,000</div><div class="d">▲ 0.0% vs prev.</div></div>
+  </div>
+  <div class="sec">Secondary metrics</div>
+  <div class="grid g4">
+    <div class="card kpi secondary"><span class="src">Sistrix</span><h3>Brand mentions</h3><div class="v">000</div></div>
+    <div class="card kpi secondary"><span class="src">Sistrix</span><h3>Citations</h3><div class="v">000</div></div>
+    <div class="card kpi secondary"><span class="src">Sistrix</span><h3>Share of voice</h3><div class="v">0.0%</div></div>
+    <div class="card kpi secondary"><span class="src">Sistrix</span><h3>Sentiment</h3><div class="v">0.0</div></div>
+  </div>
+  <div class="sec">Trend</div>
+  <div class="card"><span class="src">Blend on Date</span>
+    <h3><span class="mlabel">Sessions</span> over time</h3>
+    <div class="note">Driven by the Metric control (p_metric). Dashed line = previous period. Amber markers = GEO test start dates.</div>
+    <svg class="line" viewBox="0 0 1000 200" preserveAspectRatio="none">
+      <polyline fill="none" stroke="#b3b3b3" stroke-width="2" stroke-dasharray="6 6" points="0,170 100,165 200,160 300,158 400,150 500,148 600,140 700,138 800,132 900,128 1000,124"/>
+      <polyline fill="none" stroke="#75b42d" stroke-width="3" points="0,160 100,150 200,152 300,135 400,130 500,112 600,108 700,90 800,84 900,66 1000,58"/>
+      <line x1="400" y1="0" x2="400" y2="200" stroke="#ffbc2b" stroke-width="2" stroke-dasharray="4 4"/>
+      <line x1="760" y1="0" x2="760" y2="200" stroke="#ffbc2b" stroke-width="2" stroke-dasharray="4 4"/>
+    </svg>
+    <div class="legend"><span><i style="background:#75b42d"></i>Current period</span><span><i style="background:#b3b3b3"></i>Previous period</span><span><i style="background:#ffbc2b"></i>GEO test start</span></div>
+  </div>
+  <div class="grid g2" style="margin-top:12px">
+    <div class="card"><span class="src">GA4 / Logs</span><h3><span class="mlabel">Sessions</span> by AI platform</h3>
+      <div class="hbar"><div class="l">ChatGPT</div><div class="t"><div class="f" style="width:82%"></div></div></div>
+      <div class="hbar"><div class="l">Google AI Mode + AIO</div><div class="t"><div class="f" style="width:55%"></div></div></div>
+      <div class="hbar"><div class="l">Perplexity</div><div class="t"><div class="f" style="width:38%"></div></div></div>
+      <div class="hbar"><div class="l">Gemini</div><div class="t"><div class="f" style="width:24%"></div></div></div>
+      <div class="hbar"><div class="l">Copilot</div><div class="t"><div class="f" style="width:14%"></div></div></div>
+      <div class="hbar"><div class="l">Claude</div><div class="t"><div class="f" style="width:9%"></div></div></div>
+    </div>
+    <div class="card"><span class="src">GA4</span><h3><span class="mlabel">Sessions</span> by category</h3>
+      <table class="table"><tr><th>Category</th><th>Value</th><th>Δ</th></tr>
+      <tr><td>SEO Spider</td><td class="heat3">0,000</td><td>+0%</td></tr>
+      <tr><td>Log File Analyser</td><td class="heat2">000</td><td>+0%</td></tr>
+      <tr><td>SEO Agency</td><td class="heat2">000</td><td>+0%</td></tr>
+      <tr><td>Digital PR Agency</td><td class="heat1">00</td><td>+0%</td></tr>
+      <tr><td>Paid Search Agency</td><td class="heat1">00</td><td>+0%</td></tr></table>
+    </div>
+  </div>
+</section>
+
+<!-- Page 2 -->
+<section class="page" id="p2">
+  <div class="sec">AI referral outcomes</div>
+  <div class="grid g4">
+    <div class="card kpi primary"><span class="src">GA4</span><h3>AI sessions</h3><div class="v">0,000</div><div class="d">▲ 0.0%</div></div>
+    <div class="card kpi primary"><span class="src">GA4</span><h3>AI file downloads</h3><div class="v">000</div><div class="d">▲ 0.0%</div></div>
+    <div class="card kpi primary"><span class="src">GA4</span><h3>AI contact us</h3><div class="v">000</div><div class="d">▲ 0.0%</div></div>
+    <div class="card kpi primary"><span class="src">GA4</span><h3>Purchases</h3><div class="v">000</div><div class="d">▲ 0.0%</div></div>
+  </div>
+  <div class="grid g21" style="margin-top:12px">
+    <div class="card"><span class="src">GA4</span><h3><span class="mlabel">Sessions</span> by AI platform over time</h3><div class="note">Stacked columns, AI platform as breakdown dimension</div>
+      <div class="chart tall">
+        <div class="bar" style="height:40%"></div><div class="bar" style="height:46%"></div><div class="bar" style="height:44%"></div><div class="bar" style="height:58%"></div><div class="bar" style="height:62%"></div><div class="bar" style="height:70%"></div><div class="bar" style="height:68%"></div><div class="bar" style="height:80%"></div><div class="bar" style="height:84%"></div><div class="bar" style="height:92%"></div>
+      </div></div>
+    <div class="card"><span class="src">GA4</span><h3>Conversion funnel</h3><div class="note">AI sessions only</div>
+      <div class="funnel"><div style="width:100%">Sessions</div><div style="width:70%">File downloads</div><div style="width:45%">Contact us</div><div style="width:25%">Purchases</div></div>
+    </div>
+  </div>
+  <div class="grid g2" style="margin-top:12px">
+    <div class="card"><span class="src">GA4</span><h3>Google AI Mode + AIO (googsrc=ai+uk)</h3>
+      <div class="banner">Filter: Landing page + query string contains <b>googsrc=ai+uk</b></div>
+      <table class="table"><tr><th>Landing page</th><th>Sessions</th><th>Contact us</th><th>File downloads</th></tr>
+      <tr><td>/seo-spider/</td><td>000</td><td>00</td><td>00</td></tr><tr><td>/log-file-analyser/</td><td>000</td><td>00</td><td>00</td></tr><tr><td>/seo-spider/pricing/</td><td>00</td><td>00</td><td>00</td></tr></table></div>
+    <div class="card"><span class="src">GA4</span><h3>Top AI landing pages</h3>
+      <table class="table"><tr><th>Landing page</th><th>Platform</th><th><span class="mlabel">Sessions</span></th><th>CVR</th></tr>
+      <tr><td>/seo-spider/</td><td>ChatGPT</td><td class="heat3">000</td><td>0.0%</td></tr>
+      <tr><td>/seo-services/</td><td>Perplexity</td><td class="heat2">000</td><td>0.0%</td></tr>
+      <tr><td>/log-file-analyser/</td><td>ChatGPT</td><td class="heat2">00</td><td>0.0%</td></tr>
+      <tr><td>/digital-pr/</td><td>Gemini</td><td class="heat1">00</td><td>0.0%</td></tr></table></div>
+  </div>
+</section>
+
+<!-- Page 3 -->
+<section class="page" id="p3">
+  <div class="sec">Google AI clicks (Search Console)</div>
+  <div class="grid g4">
+    <div class="card kpi primary"><span class="src">GSC</span><h3>AI clicks</h3><div class="v">0,000</div><div class="d">▲ 0.0%</div></div>
+    <div class="card kpi"><span class="src">GSC</span><h3>AI impressions</h3><div class="v">00,000</div></div>
+    <div class="card kpi"><span class="src">GSC</span><h3>Branded share</h3><div class="v">00%</div></div>
+    <div class="card kpi"><span class="src">GSC</span><h3>Avg position</h3><div class="v">0.0</div></div>
+  </div>
+  <div class="grid g21" style="margin-top:12px">
+    <div class="card"><span class="src">GSC</span><h3>AI clicks: branded vs non-brand</h3><div class="note">Branded = core Screaming Frog regex</div>
+      <svg class="line" viewBox="0 0 1000 200" preserveAspectRatio="none">
+        <polyline fill="none" stroke="#75b42d" stroke-width="3" points="0,140 125,130 250,128 375,110 500,105 625,92 750,85 875,70 1000,64"/>
+        <polyline fill="none" stroke="#313131" stroke-width="2" points="0,170 125,168 250,165 375,160 500,156 625,152 750,149 875,145 1000,140"/>
+      </svg>
+      <div class="legend"><span><i style="background:#75b42d"></i>Non-brand</span><span><i style="background:#313131"></i>Branded</span></div></div>
+    <div class="card"><span class="src">GSC</span><h3>AI clicks by section</h3>
+      <div class="hbar"><div class="l">/seo-spider/</div><div class="t"><div class="f" style="width:85%"></div></div></div>
+      <div class="hbar"><div class="l">/blog/</div><div class="t"><div class="f" style="width:60%"></div></div></div>
+      <div class="hbar"><div class="l">/log-file-analyser/</div><div class="t"><div class="f" style="width:30%"></div></div></div>
+      <div class="hbar"><div class="l">/seo-services/</div><div class="t"><div class="f" style="width:18%"></div></div></div></div>
+  </div>
+  <div class="grid g2" style="margin-top:12px">
+    <div class="card"><span class="src">GSC</span><h3>Top queries</h3><table class="table"><tr><th>Query</th><th>Clicks</th><th>Impr.</th><th>Pos.</th></tr><tr><td>query</td><td>000</td><td>0,000</td><td>0.0</td></tr><tr><td>query</td><td>000</td><td>0,000</td><td>0.0</td></tr><tr><td>query</td><td>00</td><td>0,000</td><td>0.0</td></tr></table></div>
+    <div class="card"><span class="src">GSC</span><h3>Top pages</h3><table class="table"><tr><th>Page</th><th>Clicks</th><th>CTR</th></tr><tr><td>/page/</td><td>000</td><td>0.0%</td></tr><tr><td>/page/</td><td>000</td><td>0.0%</td></tr><tr><td>/page/</td><td>00</td><td>0.0%</td></tr></table></div>
+  </div>
+</section>
+
+
+<!-- Page 4: Bing -->
+<section class="page" id="pb">
+  <div class="sec">Bing AI citations (Bing Webmaster Tools)</div>
+  <div class="grid g4">
+    <div class="card kpi primary"><span class="src">Bing WMT</span><h3>AI citations</h3><div class="v">0,000</div><div class="d">▲ 0.0% vs prev.</div></div>
+    <div class="card kpi"><span class="src">Bing WMT</span><h3>Cited pages</h3><div class="v">000</div></div>
+    <div class="card kpi"><span class="src">Bing WMT</span><h3>Grounding queries</h3><div class="v">000</div></div>
+    <div class="card kpi"><span class="src">Bing WMT</span><h3>Avg citations per page</h3><div class="v">0.0</div></div>
+  </div>
+  <div class="grid g21" style="margin-top:12px">
+    <div class="card"><span class="src">Bing WMT</span><h3>AI citations over time</h3><div class="note">Copilot and Bing AI answers. Dashed line = previous period.</div>
+      <svg class="line" viewBox="0 0 1000 200" preserveAspectRatio="none">
+        <polyline fill="none" stroke="#b3b3b3" stroke-width="2" stroke-dasharray="6 6" points="0,160 125,158 250,152 375,150 500,146 625,142 750,140 875,136 1000,132"/>
+        <polyline fill="none" stroke="#75b42d" stroke-width="3" points="0,150 125,140 250,138 375,120 500,116 625,98 750,90 875,76 1000,68"/>
+      </svg>
+      <div class="legend"><span><i style="background:#75b42d"></i>Current period</span><span><i style="background:#b3b3b3"></i>Previous period</span></div></div>
+    <div class="card"><span class="src">Bing WMT</span><h3>Citations by category</h3>
+      <div class="hbar"><div class="l">SEO Spider</div><div class="t"><div class="f" style="width:80%"></div></div></div>
+      <div class="hbar"><div class="l">Log File Analyser</div><div class="t"><div class="f" style="width:35%"></div></div></div>
+      <div class="hbar"><div class="l">SEO Agency</div><div class="t"><div class="f" style="width:14%"></div></div></div>
+      <div class="hbar"><div class="l">Digital PR</div><div class="t"><div class="f" style="width:8%"></div></div></div>
+      <div class="hbar"><div class="l">Paid Search</div><div class="t"><div class="f" style="width:5%"></div></div></div></div>
+  </div>
+  <div class="grid g2" style="margin-top:12px">
+    <div class="card"><span class="src">Bing WMT</span><h3>Most-cited pages</h3><table class="table"><tr><th>Page</th><th>Citations</th><th>Δ vs prev.</th></tr><tr><td>/seo-spider/</td><td class="heat3">000</td><td>+0%</td></tr><tr><td>/seo-spider/pricing/</td><td class="heat2">00</td><td>+0%</td></tr><tr><td>/log-file-analyser/</td><td class="heat1">00</td><td>+0%</td></tr></table></div>
+    <div class="card"><span class="src">Bing WMT</span><h3>Top grounding queries</h3><div class="note">The queries Bing's AI searched before citing a page</div><table class="table"><tr><th>Grounding query</th><th>Citations</th></tr><tr><td>query</td><td>00</td></tr><tr><td>query</td><td>00</td></tr><tr><td>query</td><td>00</td></tr></table></div>
+  </div>
+</section>
+
+<!-- Page 4 -->
+<section class="page" id="p4">
+  <div class="sec">AI user-bot activity (log files)</div>
+  <div class="grid g4">
+    <div class="card kpi primary"><span class="src">Logs</span><h3>Total user-bot hits</h3><div class="v">0,000</div><div class="d">▲ 0.0%</div></div>
+    <div class="card kpi"><span class="src">Logs</span><h3>Unique URLs crawled</h3><div class="v">0,000</div></div>
+    <div class="card kpi"><span class="src">Logs</span><h3>Non-200 share</h3><div class="v">0.0%</div></div>
+    <div class="card kpi"><span class="src">Logs</span><h3>Hits per URL</h3><div class="v">0.0</div></div>
+  </div>
+  <div class="grid g21" style="margin-top:12px">
+    <div class="card"><span class="src">Blend: Logs + GA4</span><h3>Bot hits vs AI sessions</h3><div class="note">Combo chart, bars = bot hits (left axis), line = AI sessions (right axis)</div>
+      <div class="chart tall" style="position:relative">
+        <div class="bar alt" style="height:50%"></div><div class="bar alt" style="height:55%"></div><div class="bar alt" style="height:52%"></div><div class="bar alt" style="height:64%"></div><div class="bar alt" style="height:70%"></div><div class="bar alt" style="height:68%"></div><div class="bar alt" style="height:78%"></div><div class="bar alt" style="height:85%"></div>
+        <svg viewBox="0 0 1000 240" preserveAspectRatio="none" style="position:absolute;inset:0;width:100%;height:100%"><polyline fill="none" stroke="#313131" stroke-width="3" points="60,190 180,180 300,182 420,160 540,150 660,148 780,120 900,104"/></svg>
+      </div></div>
+    <div class="card"><span class="src">Logs</span><h3>Hits by bot</h3>
+      <div class="hbar"><div class="l">ChatGPT-User</div><div class="t"><div class="f" style="width:88%"></div></div></div>
+      <div class="hbar"><div class="l">Perplexity-User</div><div class="t"><div class="f" style="width:42%"></div></div></div>
+      <div class="hbar"><div class="l">Claude-User</div><div class="t"><div class="f" style="width:20%"></div></div></div>
+      <div class="hbar"><div class="l">Other</div><div class="t"><div class="f" style="width:10%"></div></div></div>
+      <h3 style="margin-top:14px">Status codes</h3>
+      <div class="hbar"><div class="l">200</div><div class="t"><div class="f" style="width:90%"></div></div></div>
+      <div class="hbar"><div class="l">3xx</div><div class="t"><div class="f" style="width:7%;background:#ffbc2b"></div></div></div>
+      <div class="hbar"><div class="l">4xx / 5xx</div><div class="t"><div class="f" style="width:3%;background:#d9534f"></div></div></div></div>
+  </div>
+  <div class="card" style="margin-top:12px"><span class="src">Logs</span><h3>Most-requested URLs</h3>
+    <table class="table"><tr><th>URL</th><th>Category</th><th>Bot hits</th><th>Δ vs prev.</th><th>Last status</th></tr>
+    <tr><td>/seo-spider/</td><td>SEO Spider</td><td class="heat3">000</td><td>+0%</td><td>200</td></tr>
+    <tr><td>/log-file-analyser/</td><td>LFA</td><td class="heat2">00</td><td>+0%</td><td>200</td></tr>
+    <tr><td>/seo-spider/user-guide/</td><td>SEO Spider</td><td class="heat2">00</td><td>+0%</td><td>200</td></tr></table></div>
+</section>
+
+<!-- Page 5 -->
+<section class="page" id="p5">
+  <div class="banner">Secondary metrics. AI responses vary from one response to the next, so treat these as directional health checks rather than exact figures.</div>
+  <div class="grid g4">
+    <div class="card kpi secondary"><span class="src">Sistrix</span><h3>Mentions</h3><div class="v">000</div></div>
+    <div class="card kpi secondary"><span class="src">Sistrix</span><h3>Citations</h3><div class="v">000</div></div>
+    <div class="card kpi secondary"><span class="src">Sistrix</span><h3>Share of voice</h3><div class="v">0.0%</div></div>
+    <div class="card kpi secondary"><span class="src">Sistrix</span><h3>Positive sentiment</h3><div class="v">00%</div></div>
+  </div>
+  <div class="grid g2" style="margin-top:12px">
+    <div class="card"><span class="src">Sistrix</span><h3>Share of voice by category tag</h3>
+      <div class="hbar"><div class="l">SEO Spider</div><div class="t"><div class="f" style="width:72%"></div></div></div>
+      <div class="hbar"><div class="l">Log File Analyser</div><div class="t"><div class="f" style="width:58%"></div></div></div>
+      <div class="hbar"><div class="l">SEO Agency</div><div class="t"><div class="f" style="width:22%"></div></div></div>
+      <div class="hbar"><div class="l">Digital PR Agency</div><div class="t"><div class="f" style="width:15%"></div></div></div>
+      <div class="hbar"><div class="l">Paid Search Agency</div><div class="t"><div class="f" style="width:8%"></div></div></div></div>
+    <div class="card"><span class="src">Sistrix</span><h3>Mentions vs competitors</h3><div class="note">Line chart, one series per brand</div>
+      <svg class="line" viewBox="0 0 1000 200" preserveAspectRatio="none">
+        <polyline fill="none" stroke="#75b42d" stroke-width="3" points="0,120 200,110 400,100 600,92 800,80 1000,72"/>
+        <polyline fill="none" stroke="#313131" stroke-width="2" points="0,90 200,92 400,88 600,90 800,86 1000,84"/>
+        <polyline fill="none" stroke="#b3b3b3" stroke-width="2" points="0,150 200,146 400,148 600,140 800,138 1000,136"/>
+      </svg>
+      <div class="legend"><span><i style="background:#75b42d"></i>Screaming Frog</span><span><i style="background:#313131"></i>Competitor A</span><span><i style="background:#b3b3b3"></i>Competitor B</span></div></div>
+  </div>
+  <div class="card" style="margin-top:12px"><span class="src">Sistrix</span><h3>Prompt detail</h3>
+    <table class="table"><tr><th>Prompt</th><th>Category</th><th>Mentioned</th><th>Cited</th><th>Sentiment</th><th>Top cited domain</th></tr>
+    <tr><td>What are the best SEO tools?</td><td>SEO Spider</td><td>Yes</td><td>Yes</td><td>Positive</td><td>domain</td></tr>
+    <tr><td>What's the best log file analyser for SEO?</td><td>Log File Analyser</td><td>Yes</td><td>No</td><td>Neutral</td><td>domain</td></tr>
+    <tr><td>Who is the best technical SEO agency?</td><td>SEO Agency</td><td>No</td><td>No</td><td>-</td><td>domain</td></tr></table></div>
+</section>
+
+<!-- Page 6 -->
+<section class="page" id="p6">
+  <div class="grid g4" style="margin-bottom:4px">
+    <div class="ctrl key"><span>Test</span><b>Test 01: FAQ blocks</b></div>
+    <div class="ctrl"><span>Pre period</span><b>4 weeks before start</b></div>
+    <div class="ctrl"><span>Post period</span><b>4 weeks after start</b></div>
+    <div class="ctrl"><span>Status</span><b>Running</b></div>
+  </div>
+  <div class="sec">Selected test: <span class="mlabel">Sessions</span></div>
+  <div class="grid g4">
+    <div class="card kpi primary"><span class="src">Blend</span><h3>Test group change</h3><div class="v">+00%</div></div>
+    <div class="card kpi"><span class="src">Blend</span><h3>Control group change</h3><div class="v">+00%</div></div>
+    <div class="card kpi primary"><span class="src">Blend</span><h3>Uplift vs control</h3><div class="v">+00 pts</div></div>
+    <div class="card kpi"><span class="src">Blend</span><h3>Site-wide change</h3><div class="v">+00%</div></div>
+  </div>
+  <div class="grid g21" style="margin-top:12px">
+    <div class="card"><span class="src">Tests sheet + GA4 + Logs</span><h3>Test vs control: <span class="mlabel">Sessions</span></h3><div class="note">Indexed to 100 at test start</div>
+      <svg class="line" viewBox="0 0 1000 200" preserveAspectRatio="none">
+        <line x1="500" y1="0" x2="500" y2="200" stroke="#ffbc2b" stroke-width="2" stroke-dasharray="4 4"/>
+        <polyline fill="none" stroke="#75b42d" stroke-width="3" points="0,110 125,108 250,112 375,106 500,108 625,90 750,78 875,70 1000,62"/>
+        <polyline fill="none" stroke="#b3b3b3" stroke-width="2" points="0,112 125,110 250,108 375,110 500,108 625,106 750,104 875,105 1000,102"/>
+      </svg>
+      <div class="legend"><span><i style="background:#75b42d"></i>Test URLs</span><span><i style="background:#b3b3b3"></i>Control URLs</span><span><i style="background:#ffbc2b"></i>Test start</span></div></div>
+    <div class="card"><span class="src">Tests sheet</span><h3>Hypothesis</h3><div class="note" style="font-size:12px;color:#313131">Adding answer-first FAQ blocks to product pages increases AI user-bot requests and AI referral sessions.</div>
+      <h3 style="margin-top:12px">URLs in test</h3><div class="note">00 test · 00 control</div></div>
+  </div>
+  <div class="card" style="margin-top:12px"><span class="src">Tests sheet</span><h3>All tests</h3>
+    <table class="table"><tr><th>Test</th><th>Start</th><th>Test Δ</th><th>Control Δ</th><th>Uplift</th><th>Status</th></tr>
+    <tr><td>Test 01: FAQ blocks</td><td>dd/mm/yyyy</td><td>+00%</td><td>+00%</td><td>+00 pts</td><td><span class="pill p-run">Running</span></td></tr>
+    <tr><td>Test 02: Content refresh</td><td>dd/mm/yyyy</td><td>+00%</td><td>+00%</td><td>+00 pts</td><td><span class="pill p-win">Positive</span></td></tr>
+    <tr><td>Test 03: Comparison tables</td><td>dd/mm/yyyy</td><td>+00%</td><td>+00%</td><td>0 pts</td><td><span class="pill p-flat">No change</span></td></tr></table></div>
+</section>
+
+<footer><span>Rough layout: placeholder figures only</span><span>Sources: GA4 · GSC · Bing Webmaster Tools · Sistrix · Log files (Sheets) · GEO tests (Sheets)</span></footer>
+</div>
+<script>
+document.querySelectorAll('#nav button').forEach(function(b){b.addEventListener('click',function(){
+  document.querySelectorAll('#nav button').forEach(function(x){x.classList.remove('active')});
+  document.querySelectorAll('.page').forEach(function(p){p.classList.remove('active')});
+  b.classList.add('active');document.getElementById(b.dataset.p).classList.add('active');
+  var d={p3:'AI clicks',pb:'AI citations',p4:'Bot hits'}[b.dataset.p]||'Sessions';
+  var m=document.getElementById('metric');m.value=d;m.dispatchEvent(new Event('change'));});});
+document.getElementById('metric').addEventListener('change',function(e){
+  document.querySelectorAll('.mlabel').forEach(function(s){s.textContent=e.target.value});});
+</script>
+</body>
+</html>
